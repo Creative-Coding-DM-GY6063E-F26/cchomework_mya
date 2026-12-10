@@ -70,9 +70,7 @@ rect(220, 0, 160, 220);
 
   stroke(235, 105, 30);                
   ellipse(300, 35, 30, 30);
-
+}
   function gotHands(results) {
   hands = results;
-}
-
 }
