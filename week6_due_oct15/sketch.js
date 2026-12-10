@@ -29,3 +29,13 @@ function draw() {
 function basketball() {
   fill(235, 105, 30);
   stroke(0);
+  strokeWeight(3);
+  ellipse(0, 0, d, d);
+
+  line(0, -d / 2, 0, d / 2);
+  line(-d / 2, 0, d / 2, 0);
+
+  noFill();
+  arc(-d / 3, 0, d / 2, d * 0.75, -HALF_PI, HALF_PI);
+  arc(d / 3, 0, d / 2, d * 0.75, HALF_PI, -HALF_PI);
+}
