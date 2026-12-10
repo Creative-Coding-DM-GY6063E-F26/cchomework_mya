@@ -1,5 +1,11 @@
 let d = 100; // smaller ball so it has room to travel
+let video;
+let handPose;
+let hands = [];
 
+function preload() {
+  handPose = ml5.handPose({ flipped: true });
+}
 function setup() {
   createCanvas(600, 600);
 }
