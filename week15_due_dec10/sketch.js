@@ -8,6 +8,10 @@ function preload() {
 }
 function setup() {
   createCanvas(600, 600);
+    video = createCapture(VIDEO, { flipped: true });
+  video.size(width, height);
+  video.hide();
+  handPose.detectStart(video, gotHands);
 }
 
 function draw() {
@@ -24,6 +28,12 @@ function draw() {
 
   // the basketball will rotate per millisecond: angle grows every millisecond
   let angle = millis() * 0.005;
+  
+    if (hands.length > 0) {
+    let finger = hands[0].index_finger_tip;
+    x = finger.x;
+    y = finger.y;
+  }
 
   push();
   translate(x, y);
@@ -60,5 +70,9 @@ rect(220, 0, 160, 220);
 
   stroke(235, 105, 30);                
   ellipse(300, 35, 30, 30);
+
+  function gotHands(results) {
+  hands = results;
+}
 
 }
