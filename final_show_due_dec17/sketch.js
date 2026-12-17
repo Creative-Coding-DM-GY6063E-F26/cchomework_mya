@@ -18,7 +18,7 @@ function draw() {
   drawCourt();
 
   let wave = sin(frameCount * .05);
-  let pulseSize = map(wave, -1, 1, 90, 100);
+  let pulseSize = map(wave, -1, 1, 70, 100);
   
 
   // ball moves forward per minute: x position steps across the canvas based on the current minute
