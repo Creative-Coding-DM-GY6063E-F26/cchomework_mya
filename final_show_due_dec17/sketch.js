@@ -17,7 +17,7 @@ function setup() {
 function draw() {
   drawCourt();
 
-  let wave = sin(frameCount * .05);
+  let wave = sin(frameCount * .2);
   let pulseSize = map(wave, -1, 1, 70, 130);
   
 
