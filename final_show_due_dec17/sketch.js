@@ -17,6 +17,10 @@ function setup() {
 function draw() {
   drawCourt();
 
+  let wave = sin(frameCount * .05);
+  let pulseSize = map(wave, -1, 1, 90, 100);
+  
+
   // ball moves forward per minute: x position steps across the canvas based on the current minute
   let x = map(minute(), 0, 59, d / 2, width - d / 2);
 
@@ -38,23 +42,23 @@ function draw() {
   push();
   translate(x, y);
   rotate(angle);
-  basketball();
+  basketball(pulseSize);
   pop();
 }
 
-function basketball() {
+function basketball(size) {
   
   fill(235, 105, 30);
   stroke(0);
   strokeWeight(3);
-  ellipse(0, 0, d, d);
+  ellipse(0, 0, size, size);
 
-  line(0, -d / 2, 0, d / 2);
-  line(-d / 2, 0, d / 2, 0);
+  line(0, -size / 2, 0, size / 2);
+  line(-size / 2, 0, size / 2, 0);
 
   noFill();
-  arc(-d / 3, 0, d / 2, d * 0.75, -HALF_PI, HALF_PI);
-  arc(d / 3, 0, d / 2, d * 0.75, HALF_PI, -HALF_PI);
+  arc(-size / 3, 0, size / 2, size * 0.75, -HALF_PI, HALF_PI);
+  arc(size / 3, 0, size / 2, size * 0.75, HALF_PI, -HALF_PI);
 }
 
 function drawCourt() {
